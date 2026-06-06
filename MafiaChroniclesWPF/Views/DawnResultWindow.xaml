@@ -1,0 +1,64 @@
+<Window x:Class="MafiaChroniclesWPF.Views.DawnResultWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mafia Chronicles — Dawn Breaks" Height="680" Width="860"
+        WindowStartupLocation="CenterScreen" Background="#0A0A0F" ResizeMode="CanMinimize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#0F0F18" BorderBrush="#2A2A3E" BorderThickness="0,0,0,1" Padding="40,22">
+            <StackPanel>
+                <TextBlock Text="D A W N   B R E A K S" FontFamily="Consolas" FontSize="20"
+                           FontWeight="Bold" Foreground="#C9A84C" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="RoundLbl" FontFamily="Consolas" FontSize="11"
+                           Foreground="#555566" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="50,30">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="1"/>
+                <ColumnDefinition Width="240"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,25,0">
+                <TextBlock Text="NIGHT EVENTS" FontFamily="Consolas" FontSize="11"
+                           Foreground="#555566" Margin="0,0,0,16"/>
+                <StackPanel x:Name="EventsPanel"/>
+            </StackPanel>
+
+            <Border Grid.Column="1" Background="#2A2A3E"/>
+
+            <StackPanel Grid.Column="2" Margin="25,0,0,0">
+                <TextBlock Text="PLAYER STATUS" FontFamily="Consolas" FontSize="11"
+                           Foreground="#555566" Margin="0,0,0,16"/>
+                <ItemsControl x:Name="StatusList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#12121A" BorderBrush="#2A2A3E" BorderThickness="1"
+                                    CornerRadius="2" Padding="12,8" Margin="0,0,0,4">
+                                <Grid>
+                                    <TextBlock Text="{Binding Name}" FontFamily="Consolas"
+                                               FontSize="12" Foreground="#E8E8F0"/>
+                                    <TextBlock Text="{Binding Status}" FontFamily="Consolas"
+                                               FontSize="11" Foreground="{Binding StatusColor}"
+                                               HorizontalAlignment="Right"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="2" Background="#0F0F18" BorderBrush="#2A2A3E" BorderThickness="0,1,0,0" Padding="40,18">
+            <Button Content="CONTINUE TO NEXT NIGHT  ->" Style="{StaticResource MafiaBtn}"
+                    Click="Continue_Click" HorizontalAlignment="Right" Padding="22,11"/>
+        </Border>
+    </Grid>
+</Window>

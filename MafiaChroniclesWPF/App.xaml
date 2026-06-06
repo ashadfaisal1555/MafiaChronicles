@@ -1,0 +1,131 @@
+<Application x:Class="MafiaChroniclesWPF.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="Views/MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="BgBrush" Color="#0A0A0F"/>
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#12121A"/>
+        <SolidColorBrush x:Key="CardBrush" Color="#1A1A26"/>
+        <SolidColorBrush x:Key="BorderColor" Color="#2A2A3E"/>
+        <SolidColorBrush x:Key="Gold" Color="#C9A84C"/>
+        <SolidColorBrush x:Key="Red" Color="#CC3333"/>
+        <SolidColorBrush x:Key="Green" Color="#2ECC71"/>
+        <SolidColorBrush x:Key="Cyan" Color="#17A2B8"/>
+        <SolidColorBrush x:Key="Yellow" Color="#F0C040"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#E8E8F0"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#888899"/>
+        <SolidColorBrush x:Key="TextDim" Color="#555566"/>
+
+        <Style x:Key="MafiaBtn" TargetType="Button">
+            <Setter Property="Background" Value="#1A1A26"/>
+            <Setter Property="Foreground" Value="#C9A84C"/>
+            <Setter Property="BorderBrush" Value="#C9A84C"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="2"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#C9A84C"/>
+                                <Setter Property="Foreground" Value="#0A0A0F"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Background" Value="#0F0F18"/>
+                                <Setter Property="Foreground" Value="#333344"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#333344"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="RedBtn" TargetType="Button" BasedOn="{StaticResource MafiaBtn}">
+            <Setter Property="BorderBrush" Value="#CC3333"/>
+            <Setter Property="Foreground" Value="#CC3333"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="2"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#CC3333"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="MafiaInput" TargetType="TextBox">
+            <Setter Property="Background" Value="#0A0A0F"/>
+            <Setter Property="Foreground" Value="#E8E8F0"/>
+            <Setter Property="BorderBrush" Value="#2A2A3E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="CaretBrush" Value="#C9A84C"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#C9A84C"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="LBItem" TargetType="ListBoxItem">
+            <Setter Property="Background" Value="#1A1A26"/>
+            <Setter Property="Foreground" Value="#E8E8F0"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Margin" Value="0,3"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="#2A2A3E"
+                                BorderThickness="1"
+                                CornerRadius="2"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#2A2A3E"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#C9A84C"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#2A1A00"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#C9A84C"/>
+                                <Setter Property="Foreground" Value="#C9A84C"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Application.Resources>
+</Application>

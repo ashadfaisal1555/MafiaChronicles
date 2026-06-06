@@ -1,0 +1,106 @@
+<Window x:Class="MafiaChroniclesWPF.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+       Title="Mafia Chronicles" Height="720" Width="1000" WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        Background="#0A0A0F" ResizeMode="CanMinimize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#0F0F18" BorderBrush="#2A2A3E" BorderThickness="0,0,0,1" Padding="40,28">
+            <StackPanel>
+                <TextBlock Text="M A F I A   C H R O N I C L E S"
+                           FontFamily="Consolas" FontSize="26" FontWeight="Bold"
+                           Foreground="#C9A84C" HorizontalAlignment="Center"/>
+                <TextBlock Text="-- A Game of Deception --"
+                           FontFamily="Consolas" FontSize="12"
+                           Foreground="#555566" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="50,35">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="1"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,25,0">
+                <TextBlock Text="REGISTER PLAYERS" FontFamily="Consolas" FontSize="11"
+                           Foreground="#555566" Margin="0,0,0,18"/>
+                <TextBlock x:Name="StatusText" Text="Enter 6 player names (letters only)"
+                           FontFamily="Consolas" FontSize="12" Foreground="#888899"
+                           TextWrapping="Wrap" Margin="0,0,0,16"/>
+                <TextBox x:Name="PlayerNameInput" Style="{StaticResource MafiaInput}"
+                         Margin="0,0,0,10" KeyDown="Input_KeyDown"/>
+                <Button Content="ADD PLAYER" Style="{StaticResource MafiaBtn}"
+                        Click="AddPlayer_Click" HorizontalAlignment="Stretch" Margin="0,0,0,24"/>
+
+                <Border Background="#12121A" BorderBrush="#2A2A3E" BorderThickness="1" Padding="16" CornerRadius="2">
+                    <StackPanel>
+                        <TextBlock Text="ROLES" FontFamily="Consolas" FontSize="11"
+                                   Foreground="#555566" Margin="0,0,0,12"/>
+                        <TextBlock FontFamily="Consolas" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,5">
+                            <Run Foreground="#CC3333">[X] Killer</Run><Run Foreground="#888899"> — kills one per night</Run>
+                        </TextBlock>
+                        <TextBlock FontFamily="Consolas" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,5">
+                            <Run Foreground="#2ECC71">[+] Doctor</Run><Run Foreground="#888899"> — saves one per night</Run>
+                        </TextBlock>
+                        <TextBlock FontFamily="Consolas" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,5">
+                            <Run Foreground="#17A2B8">[?] Detective</Run><Run Foreground="#888899"> — investigates a suspect</Run>
+                        </TextBlock>
+                        <TextBlock FontFamily="Consolas" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,5">
+                            <Run Foreground="#F0C040">[*] Police</Run><Run Foreground="#888899"> — one accusation chance</Run>
+                        </TextBlock>
+                        <TextBlock FontFamily="Consolas" FontSize="12" TextWrapping="Wrap">
+                            <Run Foreground="#888899">[o] Civilians</Run><Run Foreground="#888899"> — survive the night</Run>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <Border Grid.Column="1" Background="#2A2A3E"/>
+
+            <StackPanel Grid.Column="2" Margin="25,0,0,0">
+                <TextBlock Text="REGISTERED PLAYERS" FontFamily="Consolas" FontSize="11"
+                           Foreground="#555566" Margin="0,0,0,18"/>
+                <ListBox x:Name="PlayerList" Background="Transparent" BorderThickness="0"
+                         ItemContainerStyle="{StaticResource LBItem}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Index}" Foreground="#555566"
+                                           FontFamily="Consolas" FontSize="12" Margin="0,0,10,0"/>
+                                <TextBlock Text="{Binding Name}" FontFamily="Consolas" FontSize="13"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <ItemsControl x:Name="EmptySlots">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#0F0F18" BorderBrush="#1A1A26" BorderThickness="1"
+                                    CornerRadius="2" Padding="14,10" Margin="0,3">
+                                <TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="12" Foreground="#2A2A3E"/>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="2" Background="#0F0F18" BorderBrush="#2A2A3E" BorderThickness="0,1,0,0" Padding="50,18">
+            <Grid>
+                <TextBlock x:Name="FooterText" Text="Waiting for players..."
+                           FontFamily="Consolas" FontSize="12" Foreground="#555566" VerticalAlignment="Center"/>
+                <Button x:Name="StartBtn" Content="BEGIN THE NIGHT  ->"
+                        Style="{StaticResource MafiaBtn}" HorizontalAlignment="Right"
+                        IsEnabled="False" Click="Start_Click" Padding="22,11"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
